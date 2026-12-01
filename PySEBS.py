@@ -169,6 +169,8 @@ def u_pbl(NDVI):
    assert fc >= 0.0
    h = z0m / 0.136                            # total height of vegetation (m)
    d = 2.0/3.0 * h			      # zero plane displacement (m)
+   if z_pbl <= d + z0m or z_ms <= d + z0m:
+      raise ValueError("PBL and wind measurement heights must be above displacement height plus momentum roughness length.")
    u_c = ln((z_pbl - d) / z0m) / ln((z_ms - d) / z0m)
    u_pbl = u_s * u_c
    return u_pbl, z0m, d, fc, h
